@@ -1,0 +1,31 @@
+# Local stack: MongoDB + API. The web app runs with `npm start` in ./web (see README).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - redis
+    env_file: ./api/.env
+    environment:
+      CONNECTION_URL_HOST: mongodb://mongo:27017/noon
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
