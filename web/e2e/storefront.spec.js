@@ -15,7 +15,9 @@ async function login(page, { email, password }) {
   await expect(page).not.toHaveURL(/login/);
 }
 
-test("a visitor can browse the seeded catalogue", async ({ page }) => {
+test("a customer can browse the seeded catalogue", async ({ page }) => {
+  // /products is a protected route: a visitor is sent to the login page, so log in first.
+  await login(page, CUSTOMER);
   await page.goto("/#/products");
   await expect(
     page.getByRole("button", { name: /add to cart/i }).first(),
@@ -76,5 +78,6 @@ test("a normal customer does not see the dashboard", async ({ page }) => {
   await login(page, CUSTOMER);
   await expect(page.getByRole("link", { name: /dashboard/i })).toHaveCount(0);
   await page.goto("/#/admin");
-  await expect(page).not.toHaveURL(/#\/admin\/?$/);
+  // The admin route stays on the same URL but shows a 403 instead of the dashboard.
+  await expect(page.getByText(/administrators only/i)).toBeVisible();
 });
