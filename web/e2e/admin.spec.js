@@ -8,7 +8,7 @@ test.skip(!ADMIN_EMAIL || !ADMIN_PASSWORD, "set ADMIN_EMAIL and ADMIN_PASSWORD t
 test("admin opens the dashboard from the navbar and edits a product's stock", async ({ page }) => {
   await page.goto("/#/login");
   await page.getByLabel("Email").fill(/** @type {string} */ (ADMIN_EMAIL));
-  await page.getByLabel("Password").fill(/** @type {string} */ (ADMIN_PASSWORD));
+  await page.getByLabel("Password", { exact: true }).fill(/** @type {string} */ (ADMIN_PASSWORD));
   await page.getByRole("button", { name: /log ?in|sign ?in/i }).click();
 
   await page.getByRole("link", { name: /dashboard/i }).click();
@@ -27,7 +27,7 @@ test("admin opens the dashboard from the navbar and edits a product's stock", as
 test("admin sees the users screen", async ({ page }) => {
   await page.goto("/#/login");
   await page.getByLabel("Email").fill(/** @type {string} */ (ADMIN_EMAIL));
-  await page.getByLabel("Password").fill(/** @type {string} */ (ADMIN_PASSWORD));
+  await page.getByLabel("Password", { exact: true } ).fill(/** @type {string} */ (ADMIN_PASSWORD));
   await page.getByRole("button", { name: /log ?in|sign ?in/i }).click();
   await page.goto("/#/admin/users");
   await expect(page.getByText(ADMIN_EMAIL || "")).toBeVisible();
