@@ -65,7 +65,7 @@ jobs:
       EMAIL_DISABLED: "true"
       AUTO_VERIFY_EMAIL: "true"
       CORS_ORIGINS: http://localhost:3001
-      ADMIN_EMAIL: admin@ci.test
+      ADMIN_EMAIL: admin@example.com
       ADMIN_PASSWORD: Admin@12345
     steps:
       - uses: actions/checkout@v4
