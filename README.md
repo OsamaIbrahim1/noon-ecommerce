@@ -180,3 +180,7 @@ Full list with schemas and access rules: `/docs`.
 - The dashboard does not manage coupons yet (the API does; use Swagger).
 - Paymob refunds are not automated; do them from the Paymob dashboard.
 - E-mail is sent through Gmail SMTP; for production a transactional provider (Resend, SES) would be better.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
